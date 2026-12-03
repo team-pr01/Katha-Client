@@ -6,7 +6,7 @@ import { useCart } from "../../../providers/CartProvider/CartProvider";
 import { FiPackage } from "react-icons/fi";
 
 const ProductCard = ({ product }: { product: TProduct }) => {
-  const navigate  = useNavigate();
+  const navigate = useNavigate();
   const { addToCart } = useCart();
 
   const firstVariant = product?.variants?.[0];
@@ -22,9 +22,7 @@ const ProductCard = ({ product }: { product: TProduct }) => {
           <p className="font-semibold text-neutral-5 line-clamp-2">
             {product?.name}
           </p>
-          <p className="text-xs text-neutral-45 mt-1">
-            Coming soon
-          </p>
+          <p className="text-xs text-neutral-45 mt-1">Coming soon</p>
         </div>
       </div>
     );
@@ -55,55 +53,70 @@ const ProductCard = ({ product }: { product: TProduct }) => {
 
   return (
     <div className="rounded-lg">
-      <div className="relative rounded-lg">
-        <Link to={`/product/${product?.slug}`}>
+      <div className="relative rounded-t-lg aspect-square w-full">
+        <Link to={`/product/${product?.slug}`} className="block w-full h-full">
           <img
             src={images[0]}
             alt=""
-            className="rounded-lg w-full h-55 object-cover"
+            className="rounded-t-lg w-full h-full object-cover"
           />
         </Link>
         {/* <button className="absolute top-3 right-3 bg-white border border-neutral-10/50 size-7 rounded-full flex items-center justify-center p-1">
-          <GoHeart className="text-primary-10" />
-        </button> */}
-        <div className="absolute left-3 top-3 bg-neutral-5 text-white text-[10px] rounded-3xl flex items-center justify-center px-3 py-1 w-fit">
+    <GoHeart className="text-primary-10" />
+  </button> */}
+        <div className="absolute left-3 top-3 bg-neutral-5/50 text-white text-[8px] rounded-3xl flex items-center justify-center px-3 py-1 w-fit">
           {product?.category}
         </div>
-      </div>
-
-      <div className="mt-2">
-        <Link
-          to={`/product/${product?.slug}`}
-          className="font-semibold text-neutral-5 hover:underline"
+        <button
+          onClick={handleAddProductToCart}
+          className="absolute right-3 top-2 bg-neutral-55/40 size-7 rounded-full flex justify-center items-center text-sm font-medium text-neutral-10 hover:bg-neutral-50 transition-colors"
+          aria-label="Cart"
         >
-          {product?.name}
-        </Link>
-
-        <div className="flex items-center gap-1 mt-2">
-          <img src={ICONS.star} alt="" />
-          <p className="text-xs text-neutral-10 uppercase flex items-center gap-2">
-            {product?.averageRating} ({product?.totalReviews})<span>|</span>
-            <span>{product?.soldCount} Sold</span>
-          </p>
-        </div>
-
-        <div className="flex items-center gap-1 mt-2">
-          <h3 className="font-semibold text-neutral-5">₹{discountedPrice}</h3>
-
-          <p className="text-red-500 text-xs mt-0.5">
-            <span className="line-through">₹{basePrice}</span>{" "}
-            <span className="text-green-600 font-semibold">
-              -
-              {calculateProductDiscountedPercentage(basePrice, discountedPrice)}
-              %
-            </span>
-          </p>
-        </div>
+          <img src={ICONS.cart} alt="Cart" className="size-4" />
+        </button>
       </div>
 
-      <button onClick={handleAddProductToCart} className="text-neutral-5 underline font-semibold text-sm uppercase font-Inter mt-2">
-        Add to Cart
-      </button>
+      <div className="bg-white p-4 rounded-b-lg">
+        <div className="mt-2">
+          <Link
+            to={`/product/${product?.slug}`}
+            className="font-semibold text-neutral-5 hover:underline text-sm leading-normal line-clamp-2"
+          >
+            {product?.name}
+          </Link>
+
+          <div className="flex items-center gap-1 mt-2">
+            <img src={ICONS.star} alt="" />
+            <p className="text-xs text-neutral-10 uppercase flex items-center gap-2">
+              {product?.averageRating} ({product?.totalReviews})<span>|</span>
+              <span>{product?.soldCount} Sold</span>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1 mt-2">
+            <h3 className="font-semibold text-neutral-5">₹{discountedPrice}</h3>
+
+            <p className="text-red-500 text-xs mt-0.5">
+              <span className="line-through">₹{basePrice}</span>{" "}
+              <span className="text-green-600 font-semibold">
+                -
+                {calculateProductDiscountedPercentage(
+                  basePrice,
+                  discountedPrice,
+                )}
+                %
+              </span>
+            </p>
+          </div>
+        </div>
+
+        {/* <button
+          onClick={handleAddProductToCart}
+          className="text-neutral-5 underline font-semibold text-sm uppercase font-Inter mt-2"
+        >
+          Add to Cart
+        </button> */}
+      </div>
     </div>
   );
 };

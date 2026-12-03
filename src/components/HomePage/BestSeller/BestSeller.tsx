@@ -14,7 +14,7 @@ const BestSeller = () => {
       <div className="py-16 font-Manrope">
         <h2 className="text-3xl font-bold text-neutral-5">Bestseller</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6 mt-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-6 gap-4 lg:gap-6 mt-6">
           {isLoading || isFetching ? (
             Array.from({ length: 6 }).map((_, index) => (
               <ProductCardSkeletonLoader key={index} />
